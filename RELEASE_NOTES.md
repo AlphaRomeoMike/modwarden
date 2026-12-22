@@ -21,6 +21,26 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.0.4 - Library Updates and Security Fixes in Build Tools
+
+### Improved
+
+1. **Updated libraries in the Web Vault and server.** The libraries that handle the interface (Preact, Lucide icons), data loading (TanStack Query), passkey verification (SimpleWebAuthn), hashing (Noble) and ZIP files (zip.js, fflate) are now on newer minor or patch versions. Features and stored data are unchanged, and there is nothing to do after updating. Commit: [2592c2d](https://github.com/AlphaRomeoMike/modwarden/commit/2592c2d75eb018f9a58efaf258ab1963eb9fe0be).
+
+### Fixed
+
+1. **Known vulnerabilities in build tools.** Three packages used only to build and develop ModWarden (ws, css-what and semver) had five published security advisories, one of them rated high, and are now on patched versions. They are not part of the deployed app or server. Commit: [c86921c](https://github.com/AlphaRomeoMike/modwarden/commit/c86921cbc59ece0e62c6a56d682b747a62df0fcb).
+
+---
+
+### 改进
+
+1. **更新网页密码库和服务端使用的库。** 负责界面（Preact、Lucide 图标）、数据加载（TanStack Query）、通行密钥验证（SimpleWebAuthn）、哈希计算（Noble）和 ZIP 文件（zip.js、fflate）的库已更新到较新的次要版本或补丁版本。功能和已存储的数据保持不变，更新后无需任何操作。提交：[2592c2d](https://github.com/AlphaRomeoMike/modwarden/commit/2592c2d75eb018f9a58efaf258ab1963eb9fe0be)。
+
+### 修复
+
+1. **构建工具中的已知漏洞。** 三个仅用于构建和开发 ModWarden 的软件包（ws、css-what 和 semver）存在五条已公开的安全公告，其中一条为高危，现已更新到修复版本。它们不包含在已部署的应用或服务端中。提交：[c86921c](https://github.com/AlphaRomeoMike/modwarden/commit/c86921cbc59ece0e62c6a56d682b747a62df0fcb)。
+
 # v1.0.3 - Rewritten README and the ModWarden Name Throughout
 
 ### Improved
