@@ -734,6 +734,7 @@ const en: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Session is missing. Please sign in again.",
   "txt_server_error_registration_retry": "Registration is temporarily unavailable. Please retry once.",
   "txt_server_error_totp_token_required": "Two-step token is required",
+  "txt_server_error_turnstile": "The check that you're a person didn't finish. Complete it on the form and try again. If it doesn't appear, reload the page or turn off your content blocker.",
   "txt_server_error_two_factor_invalid": "Two-step token is invalid. Try again.",
   "txt_server_error_two_factor_required": "Two factor required.",
   "txt_server_error_username_password_incorrect": "Username or password is incorrect. Try again.",

@@ -37,6 +37,7 @@ import { StorageService } from './services/storage';
 import type { Env } from './types';
 import { getConfiguredWebAuthnAllowedOrigins } from './utils/origins';
 import { buildConfigResponse } from './config-response';
+import { getTurnstileSiteKey } from './utils/turnstile';
 import { trimChar } from '../shared/trim-char';
 
 type PublicRateLimiter = (category?: string, maxRequests?: number) => Promise<Response | null>;
@@ -47,6 +48,7 @@ export interface WebBootstrapResponse {
   jwtUnsafeReason: JwtUnsafeReason;
   jwtSecretMinLength: number;
   registrationInviteRequired: boolean;
+  turnstileSiteKey: string | null;
   webAuthnAllowedOrigins: string[];
   websiteIconsEnabled: boolean;
 }
@@ -281,6 +283,8 @@ export async function buildWebBootstrapResponse(env: Env): Promise<WebBootstrapR
     jwtUnsafeReason,
     jwtSecretMinLength: LIMITS.auth.jwtSecretMinLength,
     registrationInviteRequired: userCount > 0,
+    // Left out for the owner's own sign-up, which is exempt, so wrong keys cannot block first-time setup.
+    turnstileSiteKey: userCount > 0 ? getTurnstileSiteKey(env) : null,
     webAuthnAllowedOrigins: getConfiguredWebAuthnAllowedOrigins(env),
     websiteIconsEnabled: isWebsiteIconProxyEnabled(env),
   };

@@ -52,3 +52,13 @@ new_sqlite_classes = [ "NotificationsHub" ]
 [[migrations]]
 tag = "v2-backup-transfer-runner"
 new_sqlite_classes = [ "BackupTransferRunner" ]
+
+# Optional sign-up settings, described in the README. Remove the "#" from [vars] and from the lines you need.
+# [vars]
+# ALLOW_DISPOSABLE_EMAIL = "1"
+# DISPOSABLE_EMAIL_ALLOWLIST = "example.com,example.org"
+# ALLOW_AUTOMATED_SIGNUP = "1"
+# TURNSTILE_SITE_KEY = "your-site-key"
+#
+# Never put TURNSTILE_SECRET_KEY in this file. Store it with "wrangler secret put". The site key can be stored the
+# same way, which keeps it out of a public fork. Set it in one place only.

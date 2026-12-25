@@ -18,6 +18,9 @@ function prepare(sql: string, params: any[] = []) {
   };
 }
 
+// Node has no Workers cache, which the rate limit on public reads uses. This one never remembers anything.
+Object.defineProperty(globalThis, 'caches', { value: { open: async () => ({ match: async () => undefined, put: async () => {} }) } });
+
 const ctx = { waitUntil() {}, passThroughOnException() {} } as unknown as ExecutionContext;
 let requestCount = 0;
 
@@ -64,7 +67,7 @@ export function register(
 }
 
 /** Logs in the way Bitwarden apps do, with the password hash that register() uses. */
-export function login(email: string, headers: Record<string, string> = {}) {
+export function login(email: string, headers: Record<string, string> = {}, vars: Partial<Env> = {}) {
   return callWorker('/identity/connect/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...headers },
@@ -78,7 +81,7 @@ export function login(email: string, headers: Record<string, string> = {}) {
       deviceIdentifier: 'registration-test',
       deviceName: 'test',
     }).toString(),
-  });
+  }, vars);
 }
 
 /** Creates an unused invite and returns its code. */

@@ -684,6 +684,7 @@ const zhCN: Record<string, string> = {
   "txt_server_error_refresh_token_required": "登录状态缺失，请重新登录",
   "txt_server_error_registration_retry": "注册暂时不可用，请重试一次",
   "txt_server_error_totp_token_required": "请输入两步验证码",
+  "txt_server_error_turnstile": "真人验证未完成。请在表单中完成验证后重试。如果没有显示验证，请重新加载页面或关闭内容拦截器。",
   "txt_server_error_two_factor_invalid": "两步验证码无效，请重试",
   "txt_server_error_two_factor_required": "需要两步验证",
   "txt_server_error_username_password_incorrect": "用户名或密码不正确，请重试",

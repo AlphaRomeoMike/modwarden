@@ -681,6 +681,7 @@ const fr: Record<string, string> = {
   "txt_server_error_refresh_token_required": "La session est manquante. Veuillez vous reconnecter.",
   "txt_server_error_registration_retry": "L'inscription est temporairement indisponible. Veuillez réessayer une fois.",
   "txt_server_error_totp_token_required": "Le jeton en deux étapes est requis",
+  "txt_server_error_turnstile": "La vérification que vous êtes une personne n'a pas abouti. Effectuez-la dans le formulaire et réessayez. Si elle ne s'affiche pas, rechargez la page ou désactivez votre bloqueur de contenu.",
   "txt_server_error_two_factor_invalid": "Le jeton en deux étapes est invalide. Réessayez.",
   "txt_server_error_two_factor_required": "L'authentification à deux facteurs est requise.",
   "txt_server_error_username_password_incorrect": "Le nom d'utilisateur ou le mot de passe est incorrect. Réessayez.",

@@ -681,6 +681,7 @@ const fi: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Istunto puuttuu. Kirjaudu sisään uudelleen.",
   "txt_server_error_registration_retry": "Rekisteröinti on tilapäisesti poissa käytöstä. Yritä uudelleen kerran.",
   "txt_server_error_totp_token_required": "Kaksivaiheisen vahvistuksen token vaaditaan",
+  "txt_server_error_turnstile": "Tarkistus siitä, että olet ihminen, jäi kesken. Tee se lomakkeella ja yritä uudelleen. Jos se ei tule näkyviin, lataa sivu uudelleen tai poista sisällönesto käytöstä.",
   "txt_server_error_two_factor_invalid": "Kaksivaiheisen vahvistuksen token on virheellinen. Yritä uudelleen.",
   "txt_server_error_two_factor_required": "Kaksivaiheinen vahvistus vaaditaan.",
   "txt_server_error_username_password_incorrect": "Käyttäjänimi tai salasana on virheellinen. Yritä uudelleen.",

@@ -14,6 +14,9 @@ export interface Env {
   DISPOSABLE_EMAIL_ALLOWLIST?: string;
   // Set to "1" to let scripts and automated browsers register accounts.
   ALLOW_AUTOMATED_SIGNUP?: string;
+  // Cloudflare Turnstile keys. Sign-ups need a passed check only when both are set. The site key is public.
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
   // Prefer R2 when available. Optional to support KV-only deployments.
   ATTACHMENTS?: R2Bucket;
   // Optional fallback for attachment/send file storage (no credit card required).

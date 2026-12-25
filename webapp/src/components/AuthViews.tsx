@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { AlertTriangle, ArrowLeft, Eye, EyeOff, KeyRound, LogIn, LogOut, Unlock, UserPlus } from 'lucide-preact';
 import NetworkStatusBadge from '@/components/NetworkStatusBadge';
 import StandalonePageFrame from '@/components/StandalonePageFrame';
+import TurnstileWidget from '@/components/TurnstileWidget';
 import { t } from '@/lib/i18n';
 import { getCurrentNetworkStatus, subscribeNetworkStatus, type NetworkStatus } from '@/lib/network-status';
 import { inputType } from '@/lib/input-type';
@@ -34,12 +35,15 @@ interface AuthViewsProps {
   passkeyPassword: string;
   registerValues: RegisterValues;
   registrationInviteRequired?: boolean;
+  turnstileSiteKey?: string | null;
+  registerAttempt: number;
   unlockPassword: string;
   emailForLock: string;
   loginHintLoading: boolean;
   onChangeLogin: (next: LoginValues) => void;
   onChangePasskeyPassword: (password: string) => void;
   onChangeRegister: (next: RegisterValues) => void;
+  onTurnstileToken: (token: string) => void;
   onChangeUnlock: (password: string) => void;
   onSubmitLogin: () => void;
   onSubmitPasskey: () => void;
@@ -264,6 +268,9 @@ export default function AuthViews(props: AuthViewsProps) {
                   }
                 />
               </label>
+            ) : null}
+            {props.turnstileSiteKey ? (
+              <TurnstileWidget key={props.registerAttempt} siteKey={props.turnstileSiteKey} onToken={props.onTurnstileToken} />
             ) : null}
             <button type="submit" className="btn btn-primary full" disabled={registerBusy}>
               <UserPlus size={16} className="btn-icon" />

@@ -104,6 +104,16 @@
   - `DISPOSABLE_EMAIL_ALLOWLIST`：以逗号分隔的域名，即使在列表中也允许注册，例如 `example.com,example.org`，包括其子域名。
   - `ALLOW_DISPOSABLE_EMAIL`：设为 `1` 可关闭此检查。
 - **自动化注册** 会被拒绝：包括在 User-Agent 中表明身份的脚本和机器人，以及由 Selenium、Puppeteer、Playwright 等工具控制的浏览器。它只能阻止简单的机器人，无法阻止刻意隐藏自动化特征的人。首个（所有者）账户不受检查，登录也从不检查；设备信息不会被保存，也不会发送给任何第三方。如需关闭此检查（例如用于自己的端到端测试），请在 Wrangler 配置的 `[vars]` 下将 `ALLOW_AUTOMATED_SIGNUP` 设为 `1`，然后重新部署。
+- **注册真人验证** 使用 [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/)，在设置两个密钥之前保持关闭。启用后，注册表单会显示 Turnstile 组件，Worker 会先向 Cloudflare 确认验证结果有效，再创建账户。如果无法连接 Cloudflare，注册会被拒绝，邀请码仍可使用。首个（所有者）账户不受检查，登录也从不检查。启用期间，注册页面会从 `challenges.cloudflare.com` 加载脚本，Cloudflare 会收到访问者的 IP 地址和浏览器信息。启用方法：
+  1. 在 Cloudflare 控制台中打开 **Turnstile**，选择 **Add widget**，添加密码库的主机名（例如 `vault.example.com`），并选择 **Managed** 模式。此组件请仅用于密码库。复制站点密钥（site key）和私密密钥（secret key）。
+  2. 将两者都保存为 Worker 机密（Secret），并按提示输入各自的值。如果使用 R2 部署，请改用 `-c wrangler.toml`。
+     ```bash
+     npx wrangler secret put TURNSTILE_SITE_KEY -c wrangler.kv.toml
+     npx wrangler secret put TURNSTILE_SECRET_KEY -c wrangler.kv.toml
+     ```
+     也可以在 **Workers 设置 → Variables and Secrets** 中添加，类型选择 **Secret**。机密会立即生效，之后的部署会保留它们，也不会出现在你的 fork 中。站点密钥是公开的，因此也可以写在 Wrangler 配置的 `[vars]` 下，但不要在两处同时设置。切勿将私密密钥写入配置文件。
+
+  如需关闭，删除其中任意一个机密即可。只设置一个密钥时，此检查保持关闭。
 - **追踪（Traces）** 会记录每个请求、数据库查询和对外请求的耗时，便于排查缓慢或卡住的问题。Cloudflare 会保留 7 天，可在其控制台的 **Observability** 中查看。密码、请求内容和 URL 查询参数不会被记录，但 URL、大致位置和浏览器信息会被记录。因此，能访问你的 Cloudflare 账户的人可以看到加载过哪些网站的图标，从而得知密码库中保存了哪些网站。如需关闭，请在 Wrangler 配置的 `[observability.traces]` 下设置 `enabled = false`，然后重新部署。
 - **日志（Logs）** 会记录服务端错误和应用自身的消息，查看位置和 7 天的保留时间与追踪相同。Cloudflare 的逐请求日志已关闭，因为它会保存每个请求的请求头，其中包括邮箱地址、设备名称和 IP 地址。如需关闭日志，请在 `[observability.logs]` 下设置 `enabled = false`，然后重新部署。
 
