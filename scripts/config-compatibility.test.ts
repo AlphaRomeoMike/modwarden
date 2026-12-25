@@ -20,4 +20,11 @@ for (const config of ['wrangler.toml', 'wrangler.kv.toml']) {
 
     assert.equal(observability?.redact_query_string, true);
   });
+
+  // Per-request logs store headers, and Cloudflare does not redact X-Request-Email.
+  test(`${config} keeps per-request logs off`, () => {
+    const { observability } = unstable_readConfig({ config }, { hideWarnings: true });
+
+    assert.equal(observability?.logs?.invocation_logs, false);
+  });
 }

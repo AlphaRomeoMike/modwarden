@@ -101,6 +101,7 @@
 
 - 如果要隐藏网页密码库，在 **Workers 设置 → Variables and Secrets** 中添加名为 `HIDE_WEB_VAULT`、值为 `1` 的文本变量。启用后，服务端托管的前端页面和静态资源返回 `404 Not Found`，而 Bitwarden 客户端使用的登录、同步、附件、图标、通知等服务端接口仍可正常使用；已安装或已缓存的 PWA 可以继续使用本地前端。删除该变量（或改为 `1` 以外的值）即可恢复服务端托管的网页密码库。
 - **追踪（Traces）** 会记录每个请求、数据库查询和对外请求的耗时，便于排查缓慢或卡住的问题。Cloudflare 会保留 7 天，可在其控制台的 **Observability** 中查看。密码、请求内容和 URL 查询参数不会被记录，但 URL、大致位置和浏览器信息会被记录。因此，能访问你的 Cloudflare 账户的人可以看到加载过哪些网站的图标，从而得知密码库中保存了哪些网站。如需关闭，请在 Wrangler 配置的 `[observability.traces]` 下设置 `enabled = false`，然后重新部署。
+- **日志（Logs）** 会记录服务端错误和应用自身的消息，查看位置和 7 天的保留时间与追踪相同。Cloudflare 的逐请求日志已关闭，因为它会保存每个请求的请求头，其中包括邮箱地址、设备名称和 IP 地址。如需关闭日志，请在 `[observability.logs]` 下设置 `enabled = false`，然后重新部署。
 
 > [!TIP]
 > KV（本仓库默认）与 R2（[`wrangler.toml`](./wrangler.toml)，`npm run deploy`）对比：
