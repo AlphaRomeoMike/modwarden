@@ -21,6 +21,28 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.0.5 - Fix for a Server Freeze at Startup
+
+### Improved
+
+1. **Startup no longer waits for Bitwarden's push service.** The server used to contact Bitwarden's push service while starting up, which could hold up every request for up to 5 seconds. It now does this only when a mobile device first needs push notifications. There is nothing to do after updating. Commit: [e673e86](https://github.com/AlphaRomeoMike/modwarden/commit/e673e862cf88dba6952faa2fa444e3e8380d56a3).
+
+### Fixed
+
+1. **Server no longer freezes when a request is interrupted during startup.** If a browser or app disconnected while the server was starting, every later login, sync and API request could hang until the server was redeployed, even though the login page still loaded. Each request now does its own startup check, so one interrupted request no longer affects the others. Commit: [e673e86](https://github.com/AlphaRomeoMike/modwarden/commit/e673e862cf88dba6952faa2fa444e3e8380d56a3).
+2. **Clear error when the database does not respond.** If the database does not answer within 10 seconds during startup, requests now return an error instead of waiting forever, and the next request tries again. Commit: [e673e86](https://github.com/AlphaRomeoMike/modwarden/commit/e673e862cf88dba6952faa2fa444e3e8380d56a3).
+
+---
+
+### 改进
+
+1. **启动时不再等待 Bitwarden 推送服务。** 以前服务端在启动时会连接 Bitwarden 的推送服务，最多可能让所有请求延迟 5 秒。现在只有在移动设备首次需要推送通知时才会连接。更新后无需任何操作。提交：[e673e86](https://github.com/AlphaRomeoMike/modwarden/commit/e673e862cf88dba6952faa2fa444e3e8380d56a3)。
+
+### 修复
+
+1. **请求在启动期间中断时，服务端不再卡死。** 如果浏览器或应用在服务端启动时断开连接，之后的所有登录、同步和 API 请求都可能一直没有响应，直到重新部署服务端，而登录页面仍能正常打开。现在每个请求都会单独进行启动检查，因此一个中断的请求不会再影响其他请求。提交：[e673e86](https://github.com/AlphaRomeoMike/modwarden/commit/e673e862cf88dba6952faa2fa444e3e8380d56a3)。
+2. **数据库无响应时返回明确的错误。** 如果数据库在启动期间 10 秒内没有响应，请求现在会返回错误，而不是一直等待，下一个请求会重新尝试。提交：[e673e86](https://github.com/AlphaRomeoMike/modwarden/commit/e673e862cf88dba6952faa2fa444e3e8380d56a3)。
+
 # v1.0.4 - Library Updates and Security Fixes in Build Tools
 
 ### Improved
