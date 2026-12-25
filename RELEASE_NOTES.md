@@ -21,6 +21,20 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.0.6 - Cloudflare Traces for Diagnosing Slow or Stuck Servers
+
+### Added
+
+1. **Traces in the Cloudflare dashboard.** Cloudflare now records how long each request, database query and outgoing call takes, so you can see where a slow or stuck server is waiting. Traces are kept for 7 days and count towards your Cloudflare observability allowance. To turn them off, set `enabled = false` under `[observability.traces]` in the Wrangler config and deploy again. Commit: [e603fdd](https://github.com/AlphaRomeoMike/modwarden/commit/e603fddf791d0493d5b53a718ebc771fc868c7de).
+2. **Privacy of recorded traces.** Passwords and request contents are not recorded, and Cloudflare is told to remove query strings, which can carry access tokens. Traces do include URLs, approximate location and browser details. Because website icons are loaded by site name, anyone with access to your Cloudflare account can see which sites are saved in the vault. Commit: [e603fdd](https://github.com/AlphaRomeoMike/modwarden/commit/e603fddf791d0493d5b53a718ebc771fc868c7de).
+
+---
+
+### 新增
+
+1. **在 Cloudflare 控制台中查看追踪（Traces）。** Cloudflare 现在会记录每个请求、数据库查询和对外请求的耗时，便于了解服务端缓慢或卡住时在等待什么。追踪数据保留 7 天，并计入你的 Cloudflare 可观测性用量额度。如需关闭，请在 Wrangler 配置的 `[observability.traces]` 下设置 `enabled = false`，然后重新部署。提交：[e603fdd](https://github.com/AlphaRomeoMike/modwarden/commit/e603fddf791d0493d5b53a718ebc771fc868c7de)。
+2. **追踪数据的隐私说明。** 密码和请求内容不会被记录，并且已设置由 Cloudflare 移除可能带有访问令牌的 URL 查询参数。追踪数据会包含 URL、大致位置和浏览器信息。由于网站图标按网站名称加载，能访问你的 Cloudflare 账户的人可以看到密码库中保存了哪些网站。提交：[e603fdd](https://github.com/AlphaRomeoMike/modwarden/commit/e603fddf791d0493d5b53a718ebc771fc868c7de)。
+
 # v1.0.5 - Fix for a Server Freeze at Startup
 
 ### Improved
