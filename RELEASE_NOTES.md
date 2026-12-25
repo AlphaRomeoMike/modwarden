@@ -21,6 +21,20 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.0.9 - Optional Human Check at Sign-up with Cloudflare Turnstile
+
+### Added
+
+1. **Optional human check at sign-up.** A Cloudflare Turnstile check can now guard the sign-up form. It is off until you store two keys, `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, as Worker secrets, so existing servers behave as before. When it is on, the sign-up form shows the Turnstile box and the server confirms the answer with Cloudflare before it creates the account. If the check fails or Cloudflare cannot be reached, the sign-up is refused and the invite stays usable. The first (owner) account is not checked, and logins are never checked. While it is on, the sign-up page loads a script from `challenges.cloudflare.com`, and Cloudflare receives the visitor's IP address and browser signals. The README has the setup steps. Commit: [e3e511e](https://github.com/AlphaRomeoMike/modwarden/commit/e3e511e37c40210efe81e0ac90f38341963b612e).
+2. **Sign-up settings listed in the Wrangler configs.** Both `wrangler.toml` and `wrangler.kv.toml` now end with a commented-out example that names the optional sign-up settings from v1.0.8 and the Turnstile site key. Nothing changes until you remove the `#` marks. Commit: [e3e511e](https://github.com/AlphaRomeoMike/modwarden/commit/e3e511e37c40210efe81e0ac90f38341963b612e).
+
+---
+
+### 新增
+
+1. **可选的注册人机验证。** 现在可以用 Cloudflare Turnstile 验证来保护注册表单。在你把 `TURNSTILE_SITE_KEY` 和 `TURNSTILE_SECRET_KEY` 这两个密钥保存为 Worker 机密（secret）之前，此功能保持关闭，因此现有服务器的行为不变。开启后，注册表单会显示 Turnstile 验证框，服务端会先向 Cloudflare 确认验证结果，再创建账号。如果验证失败或无法连接 Cloudflare，注册会被拒绝，邀请码仍然可用。第一个（所有者）账号不受检查，登录从不受检查。开启期间，注册页面会从 `challenges.cloudflare.com` 加载脚本，Cloudflare 会收到访问者的 IP 地址和浏览器信号。设置步骤见 README。提交：[e3e511e](https://github.com/AlphaRomeoMike/modwarden/commit/e3e511e37c40210efe81e0ac90f38341963b612e)。
+2. **Wrangler 配置中列出了注册相关设置。** `wrangler.toml` 和 `wrangler.kv.toml` 的末尾现在各有一段被注释掉的示例，列出 v1.0.8 的可选注册设置和 Turnstile 站点密钥。在你删除 `#` 之前，不会有任何变化。提交：[e3e511e](https://github.com/AlphaRomeoMike/modwarden/commit/e3e511e37c40210efe81e0ac90f38341963b612e)。
+
 # v1.0.8 - Sign-up Checks for Temporary Emails and Automated Browsers
 
 ### Added
