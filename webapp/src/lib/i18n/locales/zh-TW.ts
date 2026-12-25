@@ -714,6 +714,7 @@ const zhTW: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "用戶端 ID 或用戶端金鑰不正確，請重試",
   "txt_server_error_client_ip_required": "無法取得用戶端 IP",
   "txt_server_error_forbidden": "你沒有權限執行此操作。",
+  "txt_server_error_disposable_email": "無法使用臨時電子郵件註冊。請使用長期有效的電子郵件，或聯絡伺服器管理員允許此網域。",
   "txt_server_error_email_already_registered": "該電子郵件已註冊",
   "txt_server_error_email_password_required": "電子郵件和密碼不能為空",
   "txt_server_error_email_required": "電子郵件不能為空",

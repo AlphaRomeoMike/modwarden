@@ -661,6 +661,7 @@ const ru: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "ID клиента или секрет клиента неверны. Повторите попытку.",
   "txt_server_error_client_ip_required": "Требуется IP клиента",
   "txt_server_error_forbidden": "У вас нет прав для выполнения этого действия.",
+  "txt_server_error_disposable_email": "Нельзя зарегистрироваться с временным адресом электронной почты. Используйте постоянный адрес или попросите администратора сервера разрешить этот домен.",
   "txt_server_error_email_already_registered": "Этот адрес электронной почты уже зарегистрирован",
   "txt_server_error_email_password_required": "Требуются адрес электронной почты и пароль",
   "txt_server_error_email_required": "Требуется адрес электронной почты",

@@ -661,6 +661,7 @@ const sv: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "Klient-ID eller klienthemlighet är felaktig. Försök igen.",
   "txt_server_error_client_ip_required": "Klientens IP krävs",
   "txt_server_error_forbidden": "Du har inte behörighet att utföra denna åtgärd.",
+  "txt_server_error_disposable_email": "Det går inte att registrera sig med en tillfällig e-postadress. Använd en permanent adress eller be serveradministratören att tillåta domänen.",
   "txt_server_error_email_already_registered": "E-postadressen är redan registrerad",
   "txt_server_error_email_password_required": "E-post och lösenord krävs",
   "txt_server_error_email_required": "E-post krävs",

@@ -661,6 +661,7 @@ const es: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "El ID de cliente o el secreto de cliente no son correctos. Inténtalo de nuevo.",
   "txt_server_error_client_ip_required": "Se requiere la IP del cliente",
   "txt_server_error_forbidden": "No tiene permiso para realizar esta acción.",
+  "txt_server_error_disposable_email": "No puedes registrarte con una dirección de correo temporal. Usa una dirección permanente o pide al administrador del servidor que permita este dominio.",
   "txt_server_error_email_already_registered": "Este correo ya está registrado",
   "txt_server_error_email_password_required": "Correo y contraseña son obligatorios",
   "txt_server_error_email_required": "El correo es obligatorio",

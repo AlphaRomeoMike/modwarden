@@ -664,6 +664,7 @@ const zhCN: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "客户端 ID 或客户端密钥不正确，请重试",
   "txt_server_error_client_ip_required": "无法获取客户端 IP",
   "txt_server_error_forbidden": "你没有权限执行此操作。",
+  "txt_server_error_disposable_email": "不能使用临时邮箱注册。请使用长期有效的邮箱，或联系服务器管理员允许该域名。",
   "txt_server_error_email_already_registered": "该邮箱已注册",
   "txt_server_error_email_password_required": "邮箱和密码不能为空",
   "txt_server_error_email_required": "邮箱不能为空",

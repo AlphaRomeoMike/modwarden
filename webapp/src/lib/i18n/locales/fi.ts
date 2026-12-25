@@ -661,6 +661,7 @@ const fi: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "Client ID tai Client Secret on virheellinen. Yritä uudelleen.",
   "txt_server_error_client_ip_required": "Asiakkaan IP (Client IP) vaaditaan",
   "txt_server_error_forbidden": "Sinulla ei ole oikeutta suorittaa tätä toimintoa.",
+  "txt_server_error_disposable_email": "Väliaikaisella sähköpostiosoitteella ei voi rekisteröityä. Käytä pysyvää osoitetta tai pyydä palvelimen ylläpitäjää sallimaan tämä verkkotunnus.",
   "txt_server_error_email_already_registered": "Sähköposti on jo rekisteröity",
   "txt_server_error_email_password_required": "Sähköposti ja salasana vaaditaan",
   "txt_server_error_email_required": "Sähköposti vaaditaan",

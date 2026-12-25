@@ -661,6 +661,7 @@ const de: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "Client-ID oder Client-Secret ist falsch. Versuchen Sie es erneut.",
   "txt_server_error_client_ip_required": "Client-IP ist erforderlich",
   "txt_server_error_forbidden": "Sie haben keine Berechtigung, diese Aktion auszuführen.",
+  "txt_server_error_disposable_email": "Mit temporären E-Mail-Adressen ist keine Registrierung möglich. Verwenden Sie eine dauerhafte Adresse oder bitten Sie den Serveradministrator, diese Domain zuzulassen.",
   "txt_server_error_email_already_registered": "E-Mail-Adresse ist bereits registriert",
   "txt_server_error_email_password_required": "E-Mail und Passwort sind erforderlich",
   "txt_server_error_email_required": "E-Mail ist erforderlich",

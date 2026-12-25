@@ -5,6 +5,7 @@ import { RateLimitService, getClientIdentifier } from '../services/ratelimit';
 import { auditRequestMetadata, writeAuditEvent, safeWriteAuditEvent } from '../services/audit-events';
 import { jsonResponse, errorResponse } from '../utils/response';
 import { generateUUID } from '../utils/uuid';
+import { isDisposableEmailBlocked } from '../utils/disposable-email';
 import { LIMITS } from '../config/limits';
 import { isStoredApiKeyHash } from '../utils/api-key';
 import { findMatchingTotpCounter, isTotpEnabled } from '../utils/totp';
@@ -372,6 +373,11 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
 
   if (!inviteCode) {
     return errorResponse('Invite code is required', 403);
+  }
+
+  // The owner's own sign-up above is exempt. This runs before the invite is marked used, so a refusal does not spend it.
+  if (isDisposableEmailBlocked(email, env)) {
+    return errorResponse('Temporary email addresses cannot be used to register', 400);
   }
 
   const inviteMarked = await storage.markInviteUsed(inviteCode, user.id);

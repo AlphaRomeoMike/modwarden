@@ -714,6 +714,7 @@ const en: Record<string, string> = {
   "txt_server_error_client_credentials_incorrect": "Client ID or client secret is incorrect. Try again.",
   "txt_server_error_client_ip_required": "Client IP is required",
   "txt_server_error_forbidden": "You do not have permission to perform this action.",
+  "txt_server_error_disposable_email": "Temporary email addresses can't be used to register. Use a permanent address, or ask the server administrator to allow this domain.",
   "txt_server_error_email_already_registered": "Email already registered",
   "txt_server_error_email_password_required": "Email and password are required",
   "txt_server_error_email_required": "Email is required",
