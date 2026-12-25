@@ -21,6 +21,20 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.0.7 - Server Error Logs in the Cloudflare Dashboard
+
+### Added
+
+1. **Server error logs.** Cloudflare now keeps server errors and the app's own messages for 7 days, next to the traces added in v1.0.6. Traces show where a slow request spends its time, and logs show what went wrong when one fails. Logs and traces share the same Cloudflare allowance. To turn logs off, set `enabled = false` under `[observability.logs]` in the Wrangler config and deploy again. Commit: [20841a8](https://github.com/AlphaRomeoMike/modwarden/commit/20841a8fce2aa16b572d80cfaedd8bf595b7f512).
+2. **Per-request logs stay off for privacy.** Cloudflare can also log every request with its headers, which would store email addresses, device names and IP addresses. This is turned off, and a test now fails if it is ever turned on by mistake. Commit: [20841a8](https://github.com/AlphaRomeoMike/modwarden/commit/20841a8fce2aa16b572d80cfaedd8bf595b7f512).
+
+---
+
+### 新增
+
+1. **服务端错误日志。** Cloudflare 现在会将服务端错误和应用自身的消息保留 7 天，与 v1.0.6 新增的追踪放在一起。追踪显示缓慢的请求把时间花在哪里，日志显示请求失败时出了什么问题。日志和追踪共用同一份 Cloudflare 用量额度。如需关闭日志，请在 Wrangler 配置的 `[observability.logs]` 下设置 `enabled = false`，然后重新部署。提交：[20841a8](https://github.com/AlphaRomeoMike/modwarden/commit/20841a8fce2aa16b572d80cfaedd8bf595b7f512)。
+2. **出于隐私考虑，逐请求日志保持关闭。** Cloudflare 还可以记录每个请求及其请求头，这会保存邮箱地址、设备名称和 IP 地址。此功能已关闭，并新增了一项测试，如果误将其开启，测试会失败。提交：[20841a8](https://github.com/AlphaRomeoMike/modwarden/commit/20841a8fce2aa16b572d80cfaedd8bf595b7f512)。
+
 # v1.0.6 - Cloudflare Traces for Diagnosing Slow or Stuck Servers
 
 ### Added
