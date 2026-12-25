@@ -681,6 +681,7 @@ const es: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Falta la sesión. Inicia sesión de nuevo.",
   "txt_server_error_registration_retry": "El registro no está disponible temporalmente. Inténtalo una vez más.",
   "txt_server_error_totp_token_required": "El código de verificación en dos pasos es obligatorio",
+  "txt_server_error_turnstile": "La comprobación de que eres una persona no se ha completado. Complétala en el formulario e inténtalo de nuevo. Si no aparece, recarga la página o desactiva el bloqueador de contenido.",
   "txt_server_error_two_factor_invalid": "El código de verificación en dos pasos no es válido. Inténtalo de nuevo.",
   "txt_server_error_two_factor_required": "Se requiere verificación en dos pasos.",
   "txt_server_error_username_password_incorrect": "Usuario o contraseña incorrectos. Inténtalo de nuevo.",

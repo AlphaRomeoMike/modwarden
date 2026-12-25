@@ -681,6 +681,7 @@ const it: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Sessione mancante. Per favore, accedi di nuovo.",
   "txt_server_error_registration_retry": "Registrazione temporaneamente non disponibile. Riprova un'altra volta.",
   "txt_server_error_totp_token_required": "Il token in due passaggi è obbligatorio",
+  "txt_server_error_turnstile": "La verifica che tu sia una persona non è stata completata. Completala nel modulo e riprova. Se non compare, ricarica la pagina o disattiva il blocco dei contenuti.",
   "txt_server_error_two_factor_invalid": "Il token in due passaggi non è valido. Riprova.",
   "txt_server_error_two_factor_required": "Autenticazione a due fattori obbligatoria.",
   "txt_server_error_username_password_incorrect": "Nome utente o password errati. Riprova.",

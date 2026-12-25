@@ -240,6 +240,11 @@ input[type='file'].input::file-selector-button:hover {
   @apply cursor-not-allowed border-slate-300 bg-slate-200 text-slate-400;
 }
 
+/* Cloudflare's widget is 65px high. Keeping the space stops the form from jumping while it loads. */
+.turnstile-widget {
+  min-height: 65px;
+}
+
 .or {
   @apply text-center;
   font-size: var(--font-sm);

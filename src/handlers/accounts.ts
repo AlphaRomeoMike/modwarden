@@ -7,6 +7,7 @@ import { jsonResponse, errorResponse } from '../utils/response';
 import { generateUUID } from '../utils/uuid';
 import { isDisposableEmailBlocked } from '../utils/disposable-email';
 import { isAutomatedSignupBlocked } from '../utils/signup-automation';
+import { isTurnstileBlocked } from '../utils/turnstile';
 import { LIMITS } from '../config/limits';
 import { isStoredApiKeyHash } from '../utils/api-key';
 import { findMatchingTotpCounter, isTotpEnabled } from '../utils/totp';
@@ -274,6 +275,7 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
     inviteCode?: string;
     // Sent by the web vault when software is driving the browser.
     automationDetected?: boolean;
+    turnstileToken?: string;
     masterPasswordHint?: string;
     keys?: {
       publicKey?: string;
@@ -386,6 +388,11 @@ export async function handleRegister(request: Request, env: Env): Promise<Respon
   // Like the check above: the owner is exempt and a refusal does not spend the invite. Login is never checked.
   if (isAutomatedSignupBlocked(request, body.automationDetected, env)) {
     return errorResponse('Automated registration is not allowed', 403);
+  }
+
+  // Last of the checks, because it is the only one that calls another server.
+  if (await isTurnstileBlocked(request, body.turnstileToken, env)) {
+    return errorResponse('Human verification failed', 403);
   }
 
   const inviteMarked = await storage.markInviteUsed(inviteCode, user.id);

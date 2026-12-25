@@ -104,6 +104,16 @@ The workflow builds the Web Vault, deploys the Worker, and creates the `JWT_SECR
   - `DISPOSABLE_EMAIL_ALLOWLIST`: comma-separated domains to accept even though they are on the list, for example `example.com,example.org`. Subdomains are included.
   - `ALLOW_DISPOSABLE_EMAIL`: set to `1` to turn the check off.
 - **Automated sign-ups** are refused: scripts and bots that identify themselves in their User-Agent, and browsers driven by tools such as Selenium, Puppeteer or Playwright. This stops simple bots, not someone who hides the automation. The first (owner) account isn't checked, logins are never checked, and nothing about the device is stored or sent to anyone else. To turn the check off, for example for your own end-to-end tests, set `ALLOW_AUTOMATED_SIGNUP` to `1` under `[vars]` in the Wrangler config and deploy again.
+- **A human check at sign-up** with [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) is off until you set two keys. The sign-up form then shows the Turnstile widget, and the Worker asks Cloudflare whether the answer is valid before it creates the account. If Cloudflare can't be reached, the sign-up is refused and the invite code stays usable. The first (owner) account isn't checked, and logins are never checked. While the check is on, the sign-up page loads a script from `challenges.cloudflare.com`, and Cloudflare receives the visitor's IP address and browser signals. To turn it on:
+  1. In the Cloudflare dashboard, open **Turnstile**, select **Add widget**, add your vault's hostname (for example `vault.example.com`) and choose the **Managed** mode. Use this widget only for the vault. Copy the site key and the secret key.
+  2. Store both as Worker secrets, and enter each value when asked. Use `-c wrangler.toml` if you deploy with R2.
+     ```bash
+     npx wrangler secret put TURNSTILE_SITE_KEY -c wrangler.kv.toml
+     npx wrangler secret put TURNSTILE_SECRET_KEY -c wrangler.kv.toml
+     ```
+     You can also add them under **Workers settings → Variables and Secrets** with the type **Secret**. Secrets take effect right away, are kept by later deploys and stay out of your fork. The site key is public, so it can also go under `[vars]` in the Wrangler config, but don't set it in both places. Never put the secret key in a config file.
+
+  To turn it off, delete either secret. If only one key is set, the check stays off.
 - **Traces** record how long each request, database query and outgoing call takes, which helps when something is slow or stuck. Cloudflare keeps them for 7 days, under **Observability** in its dashboard. Passwords, request contents and query strings aren't recorded, but URLs, approximate location and browser details are. Anyone with access to your Cloudflare account can therefore see which websites' icons were loaded, which reveals sites saved in the vault. To turn traces off, set `enabled = false` under `[observability.traces]` in the Wrangler config and deploy again.
 - **Logs** record server errors and the app's own messages, in the same place and for the same 7 days. Cloudflare's per-request logs are off, because they would store each request's headers, including email addresses, device names and IP addresses. To turn logs off, set `enabled = false` under `[observability.logs]` and deploy again.
 

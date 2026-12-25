@@ -417,6 +417,7 @@ export interface WebBootstrapResponse {
   jwtUnsafeReason?: 'missing' | 'too_short' | null;
   jwtSecretMinLength?: number;
   registrationInviteRequired?: boolean;
+  turnstileSiteKey?: string | null;
   webAuthnAllowedOrigins?: string[];
   websiteIconsEnabled?: boolean;
 }

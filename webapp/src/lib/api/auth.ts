@@ -432,10 +432,11 @@ export async function registerAccount(args: {
   password: string;
   masterPasswordHint?: string;
   inviteCode?: string;
+  turnstileToken?: string;
   fallbackIterations: number;
 }): Promise<{ ok: true } | { ok: false; message: string }> {
   try {
-    const { email, name, password, masterPasswordHint, inviteCode, fallbackIterations } = args;
+    const { email, name, password, masterPasswordHint, inviteCode, turnstileToken, fallbackIterations } = args;
     const webCrypto = requireWebCrypto();
     const masterKey = await pbkdf2(password, email, fallbackIterations, 32);
     const masterHash = await pbkdf2(masterKey, password, 1, 32);
@@ -475,6 +476,7 @@ export async function registerAccount(args: {
         kdfIterations: fallbackIterations,
         inviteCode: inviteCode || undefined,
         automationDetected: automationDetected || undefined,
+        turnstileToken: turnstileToken || undefined,
         keys: {
           publicKey: bytesToBase64(publicKey),
           encryptedPrivateKey,

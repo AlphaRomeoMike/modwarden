@@ -681,6 +681,7 @@ const de: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Sitzung fehlt. Bitte melden Sie sich erneut an.",
   "txt_server_error_registration_retry": "Registrierung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es einmal erneut.",
   "txt_server_error_totp_token_required": "Zweistufiges Token ist erforderlich",
+  "txt_server_error_turnstile": "Die Prüfung, ob Sie ein Mensch sind, wurde nicht abgeschlossen. Schließen Sie sie im Formular ab und versuchen Sie es erneut. Wenn sie nicht erscheint, laden Sie die Seite neu oder deaktivieren Sie Ihren Inhaltsblocker.",
   "txt_server_error_two_factor_invalid": "Zweistufiges Token ist ungültig. Versuchen Sie es erneut.",
   "txt_server_error_two_factor_required": "Zwei-Faktor erforderlich.",
   "txt_server_error_username_password_incorrect": "Benutzername oder Passwort ist falsch. Versuchen Sie es erneut.",

@@ -681,6 +681,7 @@ const ru: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Сеанс отсутствует. Войдите снова.",
   "txt_server_error_registration_retry": "Регистрация временно недоступна. Повторите попытку один раз.",
   "txt_server_error_totp_token_required": "Требуется код двухэтапной проверки",
+  "txt_server_error_turnstile": "Проверка того, что вы человек, не завершена. Пройдите её в форме и повторите попытку. Если она не появляется, перезагрузите страницу или отключите блокировщик контента.",
   "txt_server_error_two_factor_invalid": "Код двухэтапной проверки недействителен. Повторите попытку.",
   "txt_server_error_two_factor_required": "Требуется двухэтапная проверка.",
   "txt_server_error_username_password_incorrect": "Имя пользователя или пароль неверны. Повторите попытку.",

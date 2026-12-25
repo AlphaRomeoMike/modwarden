@@ -681,6 +681,7 @@ const sv: Record<string, string> = {
   "txt_server_error_refresh_token_required": "Session saknas. Vänligen logga in igen.",
   "txt_server_error_registration_retry": "Registrering är tillfälligt otillgänglig. Vänligen försök igen en gång.",
   "txt_server_error_totp_token_required": "Tvåstegstoken krävs",
+  "txt_server_error_turnstile": "Kontrollen av att du är en människa slutfördes inte. Gör klart den i formuläret och försök igen. Om den inte visas kan du ladda om sidan eller stänga av innehållsblockeraren.",
   "txt_server_error_two_factor_invalid": "Tvåstegstoken är ogiltig. Försök igen.",
   "txt_server_error_two_factor_required": "Två faktorer krävs.",
   "txt_server_error_username_password_incorrect": "Användarnamn eller lösenord är felaktigt. Försök igen.",

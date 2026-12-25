@@ -200,6 +200,7 @@ export function translateServerError(message: string | null | undefined, fallbac
     'Email and password are required': 'txt_server_error_email_password_required',
     'Email is required': 'txt_server_error_email_required',
     'Forbidden': 'txt_server_error_forbidden',
+    'Human verification failed': 'txt_server_error_turnstile',
     'Invite code is invalid or expired': 'txt_server_error_invite_invalid_or_expired',
     'Invite code is required': 'txt_server_error_invite_required',
     'Temporary email addresses cannot be used to register': 'txt_server_error_disposable_email',

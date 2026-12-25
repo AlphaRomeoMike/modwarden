@@ -210,6 +210,9 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(initialProfileSnapshot);
   const [defaultKdfIterations, setDefaultKdfIterations] = useState(initialBootstrap.defaultKdfIterations);
   const [registrationInviteRequired, setRegistrationInviteRequired] = useState(initialBootstrap.registrationInviteRequired);
+  const [turnstileSiteKey, setTurnstileSiteKey] = useState(initialBootstrap.turnstileSiteKey);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [registerAttempt, setRegisterAttempt] = useState(0);
   const [jwtWarning, setJwtWarning] = useState<{ reason: JwtUnsafeReason; minLength: number } | null>(initialBootstrap.jwtWarning);
 
   const [loginValues, setLoginValues] = useState({ email: '', password: '' });
@@ -489,6 +492,7 @@ export default function App() {
       if (sessionRef.current?.symEncKey || sessionRef.current?.symMacKey) return;
       setDefaultKdfIterations(boot.defaultKdfIterations);
       setRegistrationInviteRequired(boot.registrationInviteRequired);
+      setTurnstileSiteKey(boot.turnstileSiteKey);
       setJwtWarning(boot.jwtWarning);
       setSession(boot.session);
       setProfile(boot.profile);
@@ -787,6 +791,10 @@ export default function App() {
       pushToast('error', t('txt_passwords_do_not_match'));
       return;
     }
+    if (turnstileSiteKey && !turnstileToken) {
+      pushToast('error', t('txt_server_error_turnstile'));
+      return;
+    }
     setPendingAuthAction('register');
     try {
       const resp = await performRegistration({
@@ -795,6 +803,7 @@ export default function App() {
         password: registerValues.password,
         masterPasswordHint: registerValues.passwordHint,
         inviteCode: registerValues.inviteCode,
+        turnstileToken,
         fallbackIterations: defaultKdfIterations,
       });
       if (!resp.ok) {
@@ -807,6 +816,7 @@ export default function App() {
       navigate('/login');
       pushToast('success', t('txt_registration_succeeded_please_sign_in'));
     } finally {
+      setRegisterAttempt((value) => value + 1);
       setPendingAuthAction(null);
     }
   }
@@ -2272,12 +2282,15 @@ export default function App() {
           passkeyPassword={passkeyPassword}
           registerValues={registerValues}
           registrationInviteRequired={registrationInviteRequired}
+          turnstileSiteKey={turnstileSiteKey}
+          registerAttempt={registerAttempt}
           unlockPassword={unlockPassword}
           emailForLock={profile?.email || session?.email || ''}
           loginHintLoading={loginHintState.loading}
           onChangeLogin={setLoginValues}
           onChangePasskeyPassword={setPasskeyPassword}
           onChangeRegister={setRegisterValues}
+          onTurnstileToken={setTurnstileToken}
           onChangeUnlock={setUnlockPassword}
           onSubmitLogin={() => void handleLogin()}
           onSubmitPasskey={() => void handlePasskeyLogin()}

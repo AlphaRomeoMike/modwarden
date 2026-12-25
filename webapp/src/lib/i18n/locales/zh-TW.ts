@@ -734,6 +734,7 @@ const zhTW: Record<string, string> = {
   "txt_server_error_refresh_token_required": "登入狀態缺失，請重新登入",
   "txt_server_error_registration_retry": "註冊暫時不可用，請重試一次",
   "txt_server_error_totp_token_required": "請輸入兩步驟驗證碼",
+  "txt_server_error_turnstile": "真人驗證未完成。請在表單中完成驗證後重試。如果沒有顯示驗證，請重新載入頁面或關閉內容封鎖器。",
   "txt_server_error_two_factor_invalid": "兩步驟驗證碼無效，請重試",
   "txt_server_error_two_factor_required": "需要兩步驟驗證",
   "txt_server_error_username_password_incorrect": "使用者名稱或密碼不正確，請重試",
