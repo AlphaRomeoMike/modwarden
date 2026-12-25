@@ -661,6 +661,7 @@ const zhCN: Record<string, string> = {
   "txt_invites": "邀请码",
   "txt_rate_limit_try_again_seconds": "请求过于频繁，请在 {seconds} 秒后重试",
   "txt_server_error_account_disabled": "账号已被禁用",
+  "txt_server_error_automated_signup": "此浏览器疑似由自动化程序控制，因此未创建账户。请使用普通浏览器重试，或联系服务器管理员。",
   "txt_server_error_client_credentials_incorrect": "客户端 ID 或客户端密钥不正确，请重试",
   "txt_server_error_client_ip_required": "无法获取客户端 IP",
   "txt_server_error_forbidden": "你没有权限执行此操作。",

@@ -103,6 +103,7 @@
 - **临时邮箱** 不能用于注册账户。Worker 会将邮箱域名与内置列表（来自 [disposable-email-domains-js](https://github.com/mziyut/disposable-email-domains-js)）比对，不会把邮箱地址发送到任何地方。首个（所有者）账户不受检查，已有账户始终可以登录。如需调整，请在 Wrangler 配置的 `[vars]` 下添加以下文本变量，然后重新部署（仅在 Cloudflare 控制台中设置的变量会在下次部署时被删除）：
   - `DISPOSABLE_EMAIL_ALLOWLIST`：以逗号分隔的域名，即使在列表中也允许注册，例如 `example.com,example.org`，包括其子域名。
   - `ALLOW_DISPOSABLE_EMAIL`：设为 `1` 可关闭此检查。
+- **自动化注册** 会被拒绝：包括在 User-Agent 中表明身份的脚本和机器人，以及由 Selenium、Puppeteer、Playwright 等工具控制的浏览器。它只能阻止简单的机器人，无法阻止刻意隐藏自动化特征的人。首个（所有者）账户不受检查，登录也从不检查；设备信息不会被保存，也不会发送给任何第三方。如需关闭此检查（例如用于自己的端到端测试），请在 Wrangler 配置的 `[vars]` 下将 `ALLOW_AUTOMATED_SIGNUP` 设为 `1`，然后重新部署。
 - **追踪（Traces）** 会记录每个请求、数据库查询和对外请求的耗时，便于排查缓慢或卡住的问题。Cloudflare 会保留 7 天，可在其控制台的 **Observability** 中查看。密码、请求内容和 URL 查询参数不会被记录，但 URL、大致位置和浏览器信息会被记录。因此，能访问你的 Cloudflare 账户的人可以看到加载过哪些网站的图标，从而得知密码库中保存了哪些网站。如需关闭，请在 Wrangler 配置的 `[observability.traces]` 下设置 `enabled = false`，然后重新部署。
 - **日志（Logs）** 会记录服务端错误和应用自身的消息，查看位置和 7 天的保留时间与追踪相同。Cloudflare 的逐请求日志已关闭，因为它会保存每个请求的请求头，其中包括邮箱地址、设备名称和 IP 地址。如需关闭日志，请在 `[observability.logs]` 下设置 `enabled = false`，然后重新部署。
 

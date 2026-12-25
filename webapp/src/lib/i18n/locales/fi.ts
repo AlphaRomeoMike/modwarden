@@ -658,6 +658,7 @@ const fi: Record<string, string> = {
   "txt_invites": "Kutsut",
   "txt_rate_limit_try_again_seconds": "Liian monta pyyntöä. Yritä uudelleen {seconds} sekunnin kuluttua.",
   "txt_server_error_account_disabled": "Tili on poistettu käytöstä",
+  "txt_server_error_automated_signup": "Tämä selain vaikuttaa automatisoidulta, joten tiliä ei luotu. Kokeile tavallista selainta tai pyydä apua palvelimen ylläpitäjältä.",
   "txt_server_error_client_credentials_incorrect": "Client ID tai Client Secret on virheellinen. Yritä uudelleen.",
   "txt_server_error_client_ip_required": "Asiakkaan IP (Client IP) vaaditaan",
   "txt_server_error_forbidden": "Sinulla ei ole oikeutta suorittaa tätä toimintoa.",

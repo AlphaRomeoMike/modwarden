@@ -658,6 +658,7 @@ const de: Record<string, string> = {
   "txt_invites": "Einladungen",
   "txt_rate_limit_try_again_seconds": "Zu viele Anfragen. Versuchen Sie es in {seconds} Sekunden erneut.",
   "txt_server_error_account_disabled": "Das Konto ist deaktiviert",
+  "txt_server_error_automated_signup": "Dieser Browser wirkt automatisiert, daher wurde das Konto nicht erstellt. Verwenden Sie einen normalen Browser oder bitten Sie den Serveradministrator um Hilfe.",
   "txt_server_error_client_credentials_incorrect": "Client-ID oder Client-Secret ist falsch. Versuchen Sie es erneut.",
   "txt_server_error_client_ip_required": "Client-IP ist erforderlich",
   "txt_server_error_forbidden": "Sie haben keine Berechtigung, diese Aktion auszuführen.",

@@ -12,6 +12,8 @@ export interface Env {
   ALLOW_DISPOSABLE_EMAIL?: string;
   // Comma-separated domains that may register even though the bundled list calls them temporary.
   DISPOSABLE_EMAIL_ALLOWLIST?: string;
+  // Set to "1" to let scripts and automated browsers register accounts.
+  ALLOW_AUTOMATED_SIGNUP?: string;
   // Prefer R2 when available. Optional to support KV-only deployments.
   ATTACHMENTS?: R2Bucket;
   // Optional fallback for attachment/send file storage (no credit card required).

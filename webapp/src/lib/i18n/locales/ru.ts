@@ -658,6 +658,7 @@ const ru: Record<string, string> = {
   "txt_invites": "Приглашает",
   "txt_rate_limit_try_again_seconds": "Слишком много запросов. Повторите попытку через {seconds} секунд.",
   "txt_server_error_account_disabled": "Учетная запись отключена",
+  "txt_server_error_automated_signup": "Похоже, этим браузером управляет программа, поэтому учётная запись не создана. Попробуйте обычный браузер или обратитесь к администратору сервера.",
   "txt_server_error_client_credentials_incorrect": "ID клиента или секрет клиента неверны. Повторите попытку.",
   "txt_server_error_client_ip_required": "Требуется IP клиента",
   "txt_server_error_forbidden": "У вас нет прав для выполнения этого действия.",

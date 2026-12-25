@@ -458,6 +458,10 @@ export async function registerAccount(args: {
     const privateKey = new Uint8Array(await webCrypto.subtle.exportKey('pkcs8', keyPair.privateKey));
     const encryptedPrivateKey = await encryptBw(privateKey, sym.slice(0, 32), sym.slice(32, 64));
 
+    const automationDetected = await import('../automation-check')
+      .then((check) => check.isBrowserAutomated())
+      .catch(() => false); // A check that cannot run must not stop a real person.
+
     const resp = await fetch('/api/accounts/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -470,6 +474,7 @@ export async function registerAccount(args: {
         kdf: 0,
         kdfIterations: fallbackIterations,
         inviteCode: inviteCode || undefined,
+        automationDetected: automationDetected || undefined,
         keys: {
           publicKey: bytesToBase64(publicKey),
           encryptedPrivateKey,

@@ -658,6 +658,7 @@ const sv: Record<string, string> = {
   "txt_invites": "Inbjudningar",
   "txt_rate_limit_try_again_seconds": "För många förfrågningar. Försök igen om {seconds} sekunder.",
   "txt_server_error_account_disabled": "Kontot är inaktiverat",
+  "txt_server_error_automated_signup": "Webbläsaren verkar vara automatiserad, så kontot skapades inte. Prova en vanlig webbläsare eller be serveradministratören om hjälp.",
   "txt_server_error_client_credentials_incorrect": "Klient-ID eller klienthemlighet är felaktig. Försök igen.",
   "txt_server_error_client_ip_required": "Klientens IP krävs",
   "txt_server_error_forbidden": "Du har inte behörighet att utföra denna åtgärd.",

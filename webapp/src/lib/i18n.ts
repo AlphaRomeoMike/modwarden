@@ -192,6 +192,7 @@ export function translateServerError(message: string | null | undefined, fallbac
     'Backup settings repair payload is invalid': 'txt_backup_error_settings_repair_payload_invalid',
     'Backup settings repair state could not be loaded': 'txt_backup_error_settings_repair_state_load_failed',
     'Backup start time must be in HH:mm format': 'txt_backup_error_start_time_format',
+    'Automated registration is not allowed': 'txt_server_error_automated_signup',
     'Client IP is required': 'txt_server_error_client_ip_required',
     'ClientId or clientSecret is incorrect. Try again': 'txt_server_error_client_credentials_incorrect',
     'Content-Type must be multipart/form-data': 'txt_backup_error_multipart_required',

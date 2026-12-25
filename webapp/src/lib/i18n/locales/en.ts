@@ -711,6 +711,7 @@ const en: Record<string, string> = {
   "txt_invites": "Invites",
   "txt_rate_limit_try_again_seconds": "Too many requests. Try again in {seconds} seconds.",
   "txt_server_error_account_disabled": "Account is disabled",
+  "txt_server_error_automated_signup": "This browser looks automated, so the account wasn't created. Try a regular browser, or ask the server administrator for help.",
   "txt_server_error_client_credentials_incorrect": "Client ID or client secret is incorrect. Try again.",
   "txt_server_error_client_ip_required": "Client IP is required",
   "txt_server_error_forbidden": "You do not have permission to perform this action.",

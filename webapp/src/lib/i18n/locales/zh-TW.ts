@@ -711,6 +711,7 @@ const zhTW: Record<string, string> = {
   "txt_invites": "邀請碼",
   "txt_rate_limit_try_again_seconds": "請求過於頻繁，請在 {seconds} 秒後重試",
   "txt_server_error_account_disabled": "帳號已被停用",
+  "txt_server_error_automated_signup": "此瀏覽器疑似由自動化程式控制，因此未建立帳戶。請使用一般瀏覽器重試，或聯絡伺服器管理員。",
   "txt_server_error_client_credentials_incorrect": "用戶端 ID 或用戶端金鑰不正確，請重試",
   "txt_server_error_client_ip_required": "無法取得用戶端 IP",
   "txt_server_error_forbidden": "你沒有權限執行此操作。",

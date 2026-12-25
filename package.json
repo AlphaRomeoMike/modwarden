@@ -81,12 +81,14 @@
     "wrangler": "^4.173.1"
   },
   "dependencies": {
+    "@fingerprintjs/botd": "^2.0.0",
     "@noble/hashes": "^2.5.0",
     "@simplewebauthn/server": "^14.2.0",
     "@tanstack/react-query": "^5.108.7",
     "@zip.js/zip.js": "^2.25.1",
     "disposable-email-domains-js": "^2.9.0",
     "fflate": "^0.8.4",
+    "isbot": "^5.2.6",
     "jsqr": "1.4.0",
     "lucide-preact": "^1.91.0",
     "preact": "^11.3.0",

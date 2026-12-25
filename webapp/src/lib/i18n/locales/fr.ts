@@ -658,6 +658,7 @@ const fr: Record<string, string> = {
   "txt_invites": "Invitations",
   "txt_rate_limit_try_again_seconds": "Trop de requêtes. Réessayez dans {seconds} secondes.",
   "txt_server_error_account_disabled": "Le compte est désactivé",
+  "txt_server_error_automated_signup": "Ce navigateur semble automatisé, le compte n'a donc pas été créé. Essayez avec un navigateur classique ou demandez de l'aide à l'administrateur du serveur.",
   "txt_server_error_client_credentials_incorrect": "L'ID client ou le secret client est incorrect. Réessayez.",
   "txt_server_error_client_ip_required": "L'IP du client est requise",
   "txt_server_error_forbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",

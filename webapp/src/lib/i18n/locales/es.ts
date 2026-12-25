@@ -658,6 +658,7 @@ const es: Record<string, string> = {
   "txt_invites": "Invitaciones",
   "txt_rate_limit_try_again_seconds": "Demasiadas solicitudes. Inténtalo de nuevo en {seconds} segundos.",
   "txt_server_error_account_disabled": "La cuenta está deshabilitada",
+  "txt_server_error_automated_signup": "Este navegador parece automatizado, por lo que no se ha creado la cuenta. Prueba con un navegador normal o pide ayuda al administrador del servidor.",
   "txt_server_error_client_credentials_incorrect": "El ID de cliente o el secreto de cliente no son correctos. Inténtalo de nuevo.",
   "txt_server_error_client_ip_required": "Se requiere la IP del cliente",
   "txt_server_error_forbidden": "No tiene permiso para realizar esta acción.",
