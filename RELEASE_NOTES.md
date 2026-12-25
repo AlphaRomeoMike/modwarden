@@ -21,6 +21,20 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.0.8 - Sign-up Checks for Temporary Emails and Automated Browsers
+
+### Added
+
+1. **Temporary email addresses can't register.** A new account is refused when its email domain is on a list of temporary-mail services bundled with the server, so no address is sent to another service. The first (owner) account is not checked, existing accounts can always log in, and a refused sign-up does not use up its invite. To accept a listed domain, set `DISPOSABLE_EMAIL_ALLOWLIST` under `[vars]` in the Wrangler config; to turn the check off, set `ALLOW_DISPOSABLE_EMAIL` to `1`. Deploy again after either change. Commit: [4c272c7](https://github.com/AlphaRomeoMike/modwarden/commit/4c272c760fd35c330bbdd0b15d55d4e826baa8c4).
+2. **Automated sign-ups are refused.** Registration is refused for scripts and bots that identify themselves in their User-Agent, and for browsers driven by tools such as Selenium, Puppeteer or Playwright. This stops simple bots, not someone who hides the automation. Logins are never checked, the owner account is exempt, and nothing about the device is stored or sent anywhere. To turn the check off, for example for your own end-to-end tests, set `ALLOW_AUTOMATED_SIGNUP` to `1` under `[vars]` in the Wrangler config and deploy again. Commit: [4c272c7](https://github.com/AlphaRomeoMike/modwarden/commit/4c272c760fd35c330bbdd0b15d55d4e826baa8c4).
+
+---
+
+### 新增
+
+1. **临时邮箱地址无法注册。** 如果邮箱域名在随服务端一起打包的临时邮箱服务列表中，新账号的注册会被拒绝，因此不会把任何地址发送给其他服务。第一个（所有者）账号不受检查，已有账号始终可以登录，被拒绝的注册也不会消耗邀请码。如需接受列表中的某个域名，请在 Wrangler 配置的 `[vars]` 下设置 `DISPOSABLE_EMAIL_ALLOWLIST`；如需关闭此检查，请将 `ALLOW_DISPOSABLE_EMAIL` 设置为 `1`。修改后需要重新部署。提交：[4c272c7](https://github.com/AlphaRomeoMike/modwarden/commit/4c272c760fd35c330bbdd0b15d55d4e826baa8c4)。
+2. **拒绝自动化注册。** 对于在 User-Agent 中表明身份的脚本和机器人，以及由 Selenium、Puppeteer、Playwright 等工具驱动的浏览器，注册会被拒绝。这只能挡住简单的机器人，挡不住刻意隐藏自动化痕迹的人。登录从不受检查，所有者账号不受限制，设备的任何信息都不会被保存或发送到别处。如需关闭此检查（例如用于你自己的端到端测试），请在 Wrangler 配置的 `[vars]` 下将 `ALLOW_AUTOMATED_SIGNUP` 设置为 `1`，然后重新部署。提交：[4c272c7](https://github.com/AlphaRomeoMike/modwarden/commit/4c272c760fd35c330bbdd0b15d55d4e826baa8c4)。
+
 # v1.0.7 - Server Error Logs in the Cloudflare Dashboard
 
 ### Added
