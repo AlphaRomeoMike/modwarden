@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "wrangler dev -c wrangler.toml",
-    "test": "npm run i18n:validate && npm run test:config-compatibility && npm run test:vault-compatibility && npm run test:web-crypto && npm run test:notifications-security && npm run test:webauthn-connectors && npm run test:website-icons && npm run test:trim-char && npm run test:database-startup",
+    "test": "npm run i18n:validate && npm run test:config-compatibility && npm run test:vault-compatibility && npm run test:web-crypto && npm run test:notifications-security && npm run test:webauthn-connectors && npm run test:website-icons && npm run test:trim-char && npm run test:database-startup && npm run test:registration",
     "dev:kv": "wrangler dev -c wrangler.kv.toml",
     "dev:demo": "vite --config webapp/vite.config.ts --mode demo --host 127.0.0.1 --port 5174",
     "build": "vite build --config webapp/vite.config.ts",
@@ -25,6 +25,7 @@
     "test:website-icons": "tsx --test scripts/website-icon-hosts.test.ts",
     "test:trim-char": "tsx --test scripts/trim-char.test.ts",
     "test:database-startup": "tsx --import ./scripts/offline-workers-loader.mjs --test scripts/database-startup.test.ts",
+    "test:registration": "tsx --import ./scripts/offline-workers-loader.mjs --test scripts/registration*.test.ts",
     "test:web-crypto": "tsx --test scripts/web-crypto-availability.test.ts",
     "test:notifications-security": "tsx --test scripts/notifications-security.test.ts",
     "test:webauthn-mobile": "node --test scripts/webauthn-mobile-connector.test.mjs",
@@ -80,11 +81,14 @@
     "wrangler": "^4.173.1"
   },
   "dependencies": {
+    "@fingerprintjs/botd": "^2.0.0",
     "@noble/hashes": "^2.5.0",
     "@simplewebauthn/server": "^14.2.0",
     "@tanstack/react-query": "^5.108.7",
     "@zip.js/zip.js": "^2.25.1",
+    "disposable-email-domains-js": "^2.9.0",
     "fflate": "^0.8.4",
+    "isbot": "^5.2.6",
     "jsqr": "1.4.0",
     "lucide-preact": "^1.91.0",
     "preact": "^11.3.0",
