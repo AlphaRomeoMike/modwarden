@@ -12,13 +12,19 @@ html_handling = "none"
 not_found_handling = "single-page-application"
 run_worker_first = true
 
-# Workers Traces: timings for each request, database query and outgoing call, kept by Cloudflare for 7 days.
+# Traces (timings for each request, database query and outgoing call) and logs (errors and app messages),
+# kept by Cloudflare for 7 days.
 # Query strings are removed because attachment and Send links carry access tokens in them.
 [observability]
 redact_query_string = true
 
 [observability.traces]
 enabled = true
+
+# Per-request logs stay off: they store request headers, including the user's email address (X-Request-Email) and IP.
+[observability.logs]
+enabled = true
+invocation_logs = false
 
 [triggers]
 crons = [ "*/5 * * * *" ]
